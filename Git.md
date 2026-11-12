@@ -1,269 +1,222 @@
 
-# Administração Básica de Linux
+# Git – Sistema de Controlo de Versões
 
 ## 1. Introdução
 
-Linux é um sistema operativo de código aberto muito utilizado em servidores, computadores e sistemas informáticos.
+Git é um sistema de controlo de versões distribuído que permite acompanhar alterações nos ficheiros de um projeto.
 
-Existem várias distribuições Linux, como Ubuntu, Debian, Fedora e Linux Mint.
+É utilizado para desenvolver projetos individualmente ou em equipa.
 
-## 2. Estrutura de diretórios
+### Vantagens
+- Histórico de alterações.
+- Recuperação de versões anteriores.
+- Trabalho colaborativo.
+- Desenvolvimento em diferentes branches.
+- Integração com GitHub.
 
-O Linux organiza os seus ficheiros através de uma estrutura hierárquica.
+Site oficial: https://git-scm.com/
 
-| Diretório | Função |
-|---|---|
-| / | Diretório principal |
-| /home | Pastas dos utilizadores |
-| /root | Pasta do administrador |
-| /etc | Ficheiros de configuração |
-| /bin | Comandos essenciais |
-| /var | Dados variáveis e logs |
-| /tmp | Ficheiros temporários |
-| /usr | Programas e bibliotecas |
-| /dev | Dispositivos |
+## 2. Instalação no Windows
 
-## 3. Comandos básicos
-
-### Consultar diretório atual
+1. Aceder a https://git-scm.com/download/win
+2. Descarregar o instalador.
+3. Executar o ficheiro.
+4. Seguir as instruções.
+5. Abrir o Git Bash.
+6. Verificar a instalação.
 
 ```bash
-pwd
+git --version
 ```
 
-### Listar ficheiros
+## 3. Instalação no Linux
 
-```bash
-ls
-ls -la
-```
-
-### Mudar de diretório
-
-```bash
-cd /home
-```
-
-### Criar diretório
-
-```bash
-mkdir pasta
-```
-
-### Criar ficheiro
-
-```bash
-touch ficheiro.txt
-```
-
-### Copiar ficheiro
-
-```bash
-cp ficheiro.txt copia.txt
-```
-
-### Mover ou renomear ficheiro
-
-```bash
-mv ficheiro.txt novo_nome.txt
-```
-
-### Eliminar ficheiro
-
-```bash
-rm ficheiro.txt
-```
-
-### Eliminar diretório vazio
-
-```bash
-rmdir pasta
-```
-
-### Limpar terminal
-
-```bash
-clear
-```
-
-## 4. Gestão de utilizadores
-
-O Linux permite criar, modificar e eliminar utilizadores.
-
-### Criar utilizador
-
-```bash
-sudo adduser aluno
-```
-
-### Eliminar utilizador
-
-```bash
-sudo deluser aluno
-```
-
-### Alterar palavra-passe
-
-```bash
-sudo passwd aluno
-```
-
-### Consultar utilizadores
-
-```bash
-cat /etc/passwd
-```
-
-## 5. Gestão de grupos
-
-Os grupos permitem organizar utilizadores e atribuir permissões.
-
-### Criar grupo
-
-```bash
-sudo groupadd alunos
-```
-
-### Adicionar utilizador a um grupo
-
-```bash
-sudo usermod -aG alunos aluno
-```
-
-### Consultar grupos
-
-```bash
-groups aluno
-```
-
-### Eliminar grupo
-
-```bash
-sudo groupdel alunos
-```
-
-## 6. Permissões de ficheiros
-
-O Linux utiliza três categorias de permissões:
-
-- r: leitura (Read)
-- w: escrita (Write)
-- x: execução (Execute)
-
-As permissões são aplicadas a:
-
-- u: proprietário (User)
-- g: grupo (Group)
-- o: outros (Others)
-
-### Consultar permissões
-
-```bash
-ls -l
-```
-
-### Alterar permissões
-
-```bash
-chmod 755 ficheiro.sh
-```
-
-### Alterar proprietário
-
-```bash
-sudo chown aluno ficheiro.txt
-```
-
-## 7. Instalação de programas
-
-Em distribuições Ubuntu e Debian utiliza-se o gestor de pacotes APT.
-
-### Atualizar lista de pacotes
+Em Ubuntu ou Debian:
 
 ```bash
 sudo apt update
+sudo apt install git
 ```
 
-### Atualizar programas
+Verificar a instalação:
 
 ```bash
-sudo apt upgrade
+git --version
 ```
 
-### Instalar programa
+## 4. Configuração inicial
+
+Definir o nome:
 
 ```bash
-sudo apt install nome_programa
+git config --global user.name "O Teu Nome"
 ```
 
-### Remover programa
+Definir o email:
 
 ```bash
-sudo apt remove nome_programa
+git config --global user.email "teuemail@email.com"
 ```
 
-## 8. Gestão de processos
-
-Um processo é um programa em execução.
-
-### Consultar processos
+Consultar configurações:
 
 ```bash
-ps aux
+git config --list
 ```
 
-### Consultar processos em tempo real
+## 5. Criar um repositório
+
+Criar uma pasta:
 
 ```bash
-top
+mkdir projeto
+cd projeto
 ```
 
-### Terminar um processo
+Inicializar o Git:
 
 ```bash
-kill PID
+git init
 ```
 
-### Consultar utilização de memória
+O comando git init cria um novo repositório Git.
+
+## 6. Adicionar ficheiros
+
+Para adicionar um ficheiro:
 
 ```bash
-free -h
+git add ficheiro.txt
 ```
 
-## 9. Configuração de rede
-
-### Consultar interfaces de rede
+Para adicionar todos os ficheiros:
 
 ```bash
-ip addr
+git add .
 ```
 
-### Consultar configuração de rotas
+Consultar o estado:
 
 ```bash
-ip route
+git status
 ```
 
-### Testar ligação à Internet
+## 7. Criar commits
+
+Um commit regista um conjunto de alterações no histórico do repositório.
 
 ```bash
-ping -c 4 google.com
+git commit -m "Primeiro commit"
 ```
 
-### Consultar nome do computador
+Consultar o histórico:
 
 ```bash
-hostname
+git log
 ```
 
-## 10. Conclusão
+## 8. Branches
 
-A administração básica de Linux permite gerir utilizadores, ficheiros, permissões, programas, processos e configurações de rede.
+As branches permitem trabalhar em funcionalidades diferentes sem modificar diretamente a branch principal.
 
-O conhecimento destes comandos é essencial para a administração de sistemas informáticos.
+### Criar branch
+
+```bash
+git branch nova-funcionalidade
+```
+
+### Mudar de branch
+
+```bash
+git switch nova-funcionalidade
+```
+
+### Criar e mudar de branch
+
+```bash
+git switch -c nova-funcionalidade
+```
+
+### Consultar branches
+
+```bash
+git branch
+```
+
+## 9. Merge
+
+O merge permite juntar alterações de diferentes branches.
+
+Exemplo:
+
+```bash
+git switch main
+git merge nova-funcionalidade
+```
+
+Se existirem conflitos, será necessário resolver as diferenças nos ficheiros e criar um novo commit.
+
+## 10. Ligar Git ao GitHub
+
+Criar primeiro um repositório no GitHub.
+
+Depois, no terminal:
+
+```bash
+git remote add origin URL_DO_REPOSITORIO
+```
+
+Consultar os repositórios remotos:
+
+```bash
+git remote -v
+```
+
+Enviar os ficheiros:
+
+```bash
+git push -u origin main
+```
+
+## 11. Obter alterações do GitHub
+
+Para descarregar alterações do repositório remoto:
+
+```bash
+git pull origin main
+```
+
+Para copiar um repositório existente:
+
+```bash
+git clone URL_DO_REPOSITORIO
+```
+
+## 12. Comandos mais utilizados
+
+| Comando | Função |
+|---|---|
+| git init | Criar repositório |
+| git clone | Clonar repositório |
+| git status | Consultar estado |
+| git add | Adicionar alterações |
+| git commit | Guardar alterações |
+| git log | Consultar histórico |
+| git branch | Gerir branches |
+| git switch | Mudar de branch |
+| git merge | Juntar branches |
+| git push | Enviar alterações |
+| git pull | Obter alterações |
+| git remote | Gerir repositórios remotos |
+
+## 13. Conclusão
+
+O Git é uma ferramenta fundamental para o desenvolvimento de software, permitindo controlar versões, colaborar com outras pessoas e organizar projetos.
+
+A integração com GitHub facilita a partilha e o trabalho em equipa.
 
 ## Referências
 
-- https://ubuntu.com/tutorials
-- https://www.debian.org/doc/
-- https://man7.org/linux/man-pages/
+- https://git-scm.com/
+- https://git-scm.com/book/pt-pt/v2
+- https://docs.github.com/
